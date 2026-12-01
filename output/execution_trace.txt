@@ -1,0 +1,55 @@
+========================================================================
+MINI-COURIER PLANNER | VISHAL JANGIR (2501410073) | ETCCDA302
+========================================================================
+Depot: Hub_Gurugram | Vehicle Capacity: 15 kg | Total Parcels: 7
+
+[PHASE 2A] PRIORITIZED PARCELS (MERGE SORT: Priority -> Deadline -> Value):
+  1. Parcel(P101, dest=Cyber_City, w=4kg, val=45, prio=1, ddl=2h)
+  2. Parcel(P106, dest=Udyog_Vihar, w=2kg, val=28, prio=1, ddl=2h)
+  3. Parcel(P103, dest=Golf_Course, w=6kg, val=65, prio=1, ddl=3h)
+  4. Parcel(P102, dest=Sohna_Road, w=5kg, val=50, prio=2, ddl=4h)
+  5. Parcel(P105, dest=Badshahpur, w=7kg, val=70, prio=2, ddl=5h)
+  6. Parcel(P104, dest=Sector_14, w=3kg, val=30, prio=3, ddl=6h)
+  7. Parcel(P107, dest=MG_Road, w=4kg, val=35, prio=4, ddl=8h)
+
+[PHASE 2B] OPTIMAL PACKING PLAN (0/1 KNAPSACK DP):
+  Selected Count : 4 / 7
+  Total Weight   : 15 / 15 kg
+  Total Value    : 168
+  -> PACKED: P101 | Dest: Cyber_City | Weight: 4kg | Value: 45
+  -> PACKED: P106 | Dest: Udyog_Vihar | Weight: 2kg | Value: 28
+  -> PACKED: P103 | Dest: Golf_Course | Weight: 6kg | Value: 65
+  -> PACKED: P104 | Dest: Sector_14 | Weight: 3kg | Value: 30
+
+  DP Table (Rows: Items 0..N, Cols: Capacity 0..W):
+  i\w |   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
+  ---------------------------------------------------------------------
+    0 |   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    1 |   0   0   0   0  45  45  45  45  45  45  45  45  45  45  45  45
+    2 |   0   0  28  28  45  45  73  73  73  73  73  73  73  73  73  73
+    3 |   0   0  28  28  45  45  73  73  93  93 110 110 138 138 138 138
+    4 |   0   0  28  28  45  50  73  78  93  95 110 123 138 143 143 160
+    5 |   0   0  28  28  45  50  73  78  93  98 110 123 138 143 148 163
+    6 |   0   0  28  30  45  58  73  78  93 103 110 123 138 143 153 168
+    7 |   0   0  28  30  45  58  73  78  93 103 110 123 138 143 153 168
+
+[PHASE 3] OPTIMIZED DELIVERY ROUTE (DIJKSTRA + NEAREST-NEIGHBOR TSP):
+  Stop Sequence  : Hub_Gurugram -> Sector_14 -> Cyber_City -> Udyog_Vihar -> Golf_Course -> Hub_Gurugram
+  Total Distance : 32 km
+  Turn-by-Turn Shortest Path Breakdown:
+    * Hub_Gurugram -> Sector_14 (4 km) via [Hub_Gurugram -> Sector_14]
+    * Sector_14 -> Cyber_City (5 km) via [Sector_14 -> Cyber_City]
+    * Cyber_City -> Udyog_Vihar (3 km) via [Cyber_City -> Udyog_Vihar]
+    * Udyog_Vihar -> Golf_Course (9 km) via [Udyog_Vihar -> Cyber_City -> MG_Road -> Golf_Course]
+    * Golf_Course -> Hub_Gurugram (11 km) via [Golf_Course -> MG_Road -> Sector_14 -> Hub_Gurugram]
+
+[PHASE 4] PERFORMANCE BENCHMARK RESULTS (Chart saved to output/runtime_comparison.png):
+       N | MergeSort (ms) | Knapsack (ms) | Dijkstra+TSP (ms) | Total (ms)
+  ----------------------------------------------------------------------
+      10 |         0.0360 |        0.2661 |            0.1718 |     0.4739
+      50 |         0.2327 |        1.3653 |            0.3709 |     1.9689
+     100 |         0.5519 |        2.5886 |            0.4747 |     3.6152
+     250 |         1.6805 |        9.9437 |            5.1358 |    16.7600
+     500 |         5.0143 |       16.1498 |            2.9706 |    24.1348
+    1000 |         6.4407 |       27.3372 |            2.5031 |    36.2810
+========================================================================

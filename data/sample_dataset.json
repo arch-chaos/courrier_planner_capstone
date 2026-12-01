@@ -1,0 +1,114 @@
+{
+  "depot": "Hub_Gurugram",
+  "vehicle_capacity_kg": 15,
+  "edges": [
+    [
+      "Hub_Gurugram",
+      "Sector_14",
+      4
+    ],
+    [
+      "Hub_Gurugram",
+      "Sohna_Road",
+      6
+    ],
+    [
+      "Sector_14",
+      "Cyber_City",
+      5
+    ],
+    [
+      "Sector_14",
+      "MG_Road",
+      3
+    ],
+    [
+      "Sohna_Road",
+      "Badshahpur",
+      4
+    ],
+    [
+      "Sohna_Road",
+      "Golf_Course",
+      7
+    ],
+    [
+      "MG_Road",
+      "Cyber_City",
+      2
+    ],
+    [
+      "MG_Road",
+      "Golf_Course",
+      4
+    ],
+    [
+      "Badshahpur",
+      "Golf_Course",
+      5
+    ],
+    [
+      "Cyber_City",
+      "Udyog_Vihar",
+      3
+    ]
+  ],
+  "parcels": [
+    {
+      "parcel_id": "P101",
+      "destination": "Cyber_City",
+      "weight": 4,
+      "value": 45,
+      "priority": 1,
+      "deadline": 2
+    },
+    {
+      "parcel_id": "P102",
+      "destination": "Sohna_Road",
+      "weight": 5,
+      "value": 50,
+      "priority": 2,
+      "deadline": 4
+    },
+    {
+      "parcel_id": "P103",
+      "destination": "Golf_Course",
+      "weight": 6,
+      "value": 65,
+      "priority": 1,
+      "deadline": 3
+    },
+    {
+      "parcel_id": "P104",
+      "destination": "Sector_14",
+      "weight": 3,
+      "value": 30,
+      "priority": 3,
+      "deadline": 6
+    },
+    {
+      "parcel_id": "P105",
+      "destination": "Badshahpur",
+      "weight": 7,
+      "value": 70,
+      "priority": 2,
+      "deadline": 5
+    },
+    {
+      "parcel_id": "P106",
+      "destination": "Udyog_Vihar",
+      "weight": 2,
+      "value": 28,
+      "priority": 1,
+      "deadline": 2
+    },
+    {
+      "parcel_id": "P107",
+      "destination": "MG_Road",
+      "weight": 4,
+      "value": 35,
+      "priority": 4,
+      "deadline": 8
+    }
+  ]
+}
